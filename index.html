@@ -9,14 +9,14 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background: #f1f5f9;
       color: #0f172a;
-      padding-bottom: 95px;
+      padding-bottom: 100px;
     }
 
     /* Sticky Header */
@@ -34,11 +34,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .brand h1 {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: 0.2px;
     }
@@ -48,11 +49,30 @@
       color: #e0f2fe;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    #lang-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0369a1;
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
     #rate-badge {
       font-size: 11px;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.2);
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
@@ -140,7 +160,7 @@
       color: #92400e;
       font-size: 11.5px;
       padding: 7px 12px;
-      line-height: 1.35;
+      line-height: 1.4;
       text-align: center;
     }
 
@@ -387,6 +407,132 @@
       background: #94a3b8;
       box-shadow: none;
       cursor: not-allowed;
+    }
+
+    /* Extra Sections Wrapper */
+    .extra-wrap {
+      max-width: 760px;
+      margin: 10px auto 0;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Custom Fish Request Box */
+    .request-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      border: 1.5px solid #bae6fd;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+    }
+
+    .request-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 4px;
+    }
+
+    .request-card p {
+      font-size: 12.5px;
+      color: #475569;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .req-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .req-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Shop Address & Contact Card */
+    .shop-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+
+    .shop-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .shop-info-row {
+      font-size: 13px;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .shop-info-row strong {
+      color: #ffffff;
+    }
+
+    .shop-addr-link {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    .map-dir-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f59e0b;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .contact-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .contact-btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .contact-btn.wa {
+      background: #16a34a;
+    }
+
+    .contact-btn.call {
+      background: #0284c7;
     }
 
     /* Floating Cart Bar */
@@ -663,56 +809,95 @@
   <header>
     <div class="header-top">
       <div class="brand">
-        <h1>🐟 Taza Machh</h1>
-        <p>Fresh Daily Catch • Cleaned & Cut</p>
+        <h1 id="brand-title">🐟 Taza Machh</h1>
+        <p id="brand-sub">Fresh Daily Catch • Cleaned & Cut</p>
       </div>
-      <div id="rate-badge" onclick="loadLiveRates()">🔄 Today's Rate</div>
+      <div class="header-actions">
+        <button id="lang-btn" onclick="toggleLanguage()">বাংলা</button>
+        <div id="rate-badge" onclick="loadLiveRates()">🔄 Rate</div>
+      </div>
     </div>
     <input type="text" id="search-input" placeholder="Search fish (Rui, Katla, Chingri, Ilish...)" />
   </header>
 
-  <div class="zone-strip">
+  <div class="zone-strip" id="zone-strip">
     📍 Delivery Available Only In: <span>Lake Town • Patipukur • Kalindi</span>
   </div>
 
   <!-- Promo Banner -->
   <div class="hero-banner">
     <div class="hero-text">
-      <h2>100% Fresh Morning Catch</h2>
-      <p>Direct bazar theke taja machh, porishkar kore kete barite delivery.</p>
+      <h2 id="hero-title">100% Fresh Morning Catch</h2>
+      <p id="hero-desc">Fresh fish directly from the morning market, cleaned & cut to order.</p>
       <div class="hero-badges">
-        <span class="hero-pill">✅ Zero Chemicals</span>
-        <span class="hero-pill">🚚 Free Delivery ₹499+</span>
+        <span class="hero-pill" id="pill-1">✅ Zero Chemicals</span>
+        <span class="hero-pill" id="pill-2">🚚 Free Delivery ₹499+</span>
       </div>
     </div>
     <div class="hero-emoji">🐠</div>
   </div>
 
-  <div class="notice-bar">
-    💡 <strong>Note:</strong> Dekhano daam anumanik (Estimated). Sokaler bazar dor onujayi final bill WhatsApp-e confirm kora hobe.
+  <div class="notice-bar" id="notice-bar">
+    💡 <strong>Note:</strong> Shown prices are estimated. Final bill will be confirmed on WhatsApp as per morning market rate.
   </div>
 
   <div class="categories">
-    <button class="cat-btn active" onclick="filterCategory('All', this)">All Fish</button>
-    <button class="cat-btn" onclick="filterCategory('Freshwater', this)">Freshwater</button>
-    <button class="cat-btn" onclick="filterCategory('Prawns', this)">Chingri</button>
-    <button class="cat-btn" onclick="filterCategory('Sea Fish', this)">Sea Fish</button>
+    <button class="cat-btn active" id="cat-all" onclick="filterCategory('All', this)">All Fish</button>
+    <button class="cat-btn" id="cat-fresh" onclick="filterCategory('Freshwater', this)">Freshwater</button>
+    <button class="cat-btn" id="cat-prawns" onclick="filterCategory('Prawns', this)">Prawns</button>
+    <button class="cat-btn" id="cat-sea" onclick="filterCategory('Sea Fish', this)">Sea Fish</button>
   </div>
 
   <div id="fish-list"></div>
 
+  <!-- Custom Fish Request + Shop Info -->
+  <div class="extra-wrap">
+    <!-- Custom Fish Request Box -->
+    <div class="request-card">
+      <h3 id="req-title">🐟 Can't Find Your Fish / Out of Stock?</h3>
+      <p id="req-desc">Need any other fish (like Koi, Tangra, Chitol, Mourola, Loitta)? Write below and send directly to our WhatsApp!</p>
+      <input type="text" id="req-fish" class="req-input" placeholder="Fish name & weight (e.g., Tangra 500g, Koi 4 pcs)" />
+      <input type="text" id="req-cust" class="req-input" placeholder="Your name & area (optional)" />
+      <button class="req-btn" id="req-btn" onclick="sendCustomFishRequest()">📲 Request Fish on WhatsApp</button>
+    </div>
+
+    <!-- Physical Shop Address & Direct Contact -->
+    <div class="shop-card">
+      <h3 id="shop-title">🏪 Visit Our Fish Shop</h3>
+      <div class="shop-info-row">
+        <strong id="shop-addr-label">Shop Address:</strong>
+        <a id="shop-addr-val" class="shop-addr-link" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="shop-info-row">
+        <strong id="shop-time-label">Shop Timing:</strong> <span id="shop-time-val"></span>
+      </div>
+      <div class="shop-info-row">
+        <strong id="shop-wa-label">WhatsApp / Phone:</strong> <span id="shop-phone-val"></span>
+      </div>
+
+      <a id="shop-map-btn" class="map-dir-btn" target="_blank" rel="noopener noreferrer">📍 Shop Address (Open in Google Maps)</a>
+
+      <div class="contact-btn-row">
+        <a id="direct-wa-link" class="contact-btn wa" target="_blank">💬 WhatsApp Us</a>
+        <a id="direct-call-link" class="contact-btn call">📞 Call Shop</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Cart Bar -->
   <div id="cart-bar" onclick="openCart()">
     <div class="cart-summary">
       <strong id="cart-count-text">0 Items | ₹0</strong>
       <span id="delivery-hint">Add ₹499 for Free Delivery</span>
     </div>
-    <button class="view-cart-btn">View Cart →</button>
+    <button class="view-cart-btn" id="view-cart-btn">View Cart →</button>
   </div>
 
+  <!-- Checkout Modal -->
   <div id="cart-modal" onclick="closeCartOutside(event)">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2>🛒 Your Fish Basket</h2>
+        <h2 id="modal-title">🛒 Your Fish Basket</h2>
         <button class="close-x" onclick="closeCart()">✕</button>
       </div>
 
@@ -720,32 +905,32 @@
 
       <div class="bill-box">
         <div class="bill-row">
-          <span>Items Subtotal (Est.)</span>
+          <span id="lbl-subtotal">Items Subtotal (Est.)</span>
           <span id="bill-subtotal">₹0</span>
         </div>
         <div class="bill-row">
-          <span>Delivery Charge</span>
+          <span id="lbl-delivery">Delivery Charge</span>
           <span id="bill-delivery">₹30</span>
         </div>
         <div class="bill-row total">
-          <span>Estimated Total</span>
+          <span id="lbl-total">Estimated Total</span>
           <span id="bill-total">₹0</span>
         </div>
       </div>
 
-      <div class="est-note">
-        ⚠️ <strong>Bazar Rate Notice:</strong> Machher daam roz sokale bazar onujayi kichu-ta kom-beshi hote pare. Order pathanor por final weight ar exact rate WhatsApp-e confirm kore neya hobe.
+      <div class="est-note" id="est-note">
+        ⚠️ <strong>Market Rate Notice:</strong> Fish prices may vary slightly with morning market rates. Exact weight and final bill will be confirmed on WhatsApp.
       </div>
 
       <div class="form-group">
-        <label>Your Name *</label>
-        <input type="text" id="cust-name" placeholder="Apnar naam likhun" />
+        <label id="lbl-name">Your Name *</label>
+        <input type="text" id="cust-name" placeholder="Enter your name" />
       </div>
 
       <div class="form-group">
-        <label>Select Delivery Area * (Only Lake Town, Patipukur, Kalindi)</label>
+        <label id="lbl-area">Select Delivery Area * (Lake Town, Patipukur, Kalindi)</label>
         <select id="cust-area">
-          <option value="">-- Area Select Korun --</option>
+          <option value="" id="opt-select-area">-- Select Area --</option>
           <option value="Lake Town (700089)">Lake Town (700089)</option>
           <option value="Patipukur (700048)">Patipukur (700048)</option>
           <option value="Kalindi (700089)">Kalindi (700089)</option>
@@ -764,24 +949,23 @@
       </div>
 
       <div class="form-group">
-        <label>House / Flat No., Road & Landmark *</label>
-        <textarea id="cust-address" rows="2" placeholder="Jemon: Block A, Flat 2B, Clock Tower-er pashe"></textarea>
+        <label id="lbl-address">House / Flat No., Road & Landmark *</label>
+        <textarea id="cust-address" rows="2" placeholder="e.g. Block A, Flat 2B, Near Clock Tower"></textarea>
       </div>
 
       <div class="form-group">
-        <label>Preferred Delivery Time</label>
+        <label id="lbl-slot">Preferred Delivery Time</label>
         <select id="cust-slot">
-          <option value="Morning (7:00 AM - 10:00 AM)">Morning (7:00 AM - 10:00 AM)</option>
-          <option value="Midday (10:00 AM - 1:00 PM)">Midday (10:00 AM - 1:00 PM)</option>
-          <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+          <option value="Morning (7:00 AM - 10:00 AM)" id="slot-1">Morning (7:00 AM - 10:00 AM)</option>
+          <option value="Midday (10:00 AM - 1:00 PM)" id="slot-2">Midday (10:00 AM - 1:00 PM)</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label>Payment Mode</label>
+        <label id="lbl-payment">Payment Mode</label>
         <select id="cust-payment">
-          <option value="Cash on Delivery">Cash on Delivery</option>
-          <option value="UPI on Delivery">UPI on Delivery (GPay / PhonePe)</option>
+          <option value="Cash on Delivery" id="pay-1">Cash on Delivery</option>
+          <option value="UPI on Delivery" id="pay-2">UPI on Delivery (GPay / PhonePe)</option>
         </select>
       </div>
 
@@ -793,9 +977,18 @@
 
   <script>
     // ==========================================
-    // 1. SHOP & DELIVERY ZONE SETTINGS
+    // 1. TOMAR SHOP DETAILS
     // ==========================================
     const SHOP_WHATSAPP_NUMBER = "917439402454";
+    const SHOP_PHONE_DISPLAY = "+91 74394 02454";
+
+    const SHOP_ADDRESS_EN = "J94X+RMJ, Sinha Bhaban, Tetultala, Block E, Lake Town, South Dumdum, West Bengal 700048";
+    const SHOP_ADDRESS_BN = "J94X+RMJ, সিনহা ভবন, তেঁতুলতলা, ব্লক ই, লেক টাউন, সাউথ দমদম, পশ্চিমবঙ্গ ৭০০০৪৮";
+    const SHOP_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SHOP_ADDRESS_EN)}`;
+
+    const SHOP_TIMING_EN = "Daily 07:00 AM to 01:00 PM";
+    const SHOP_TIMING_BN = "প্রতিদিন সকাল ৭:০০ থেকে দুপুর ১:০০ পর্যন্ত";
+
     const FREE_DELIVERY_ABOVE = 499;
     const DELIVERY_CHARGE = 30;
 
@@ -807,8 +1000,172 @@
     // Live Google Sheet CSV Link
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/17aHhTONfNyUqz_iJjhgFiSoxCOp0XI1CRSl8OU0UDFM/gviz/tq?tqx=out:csv";
 
+    // ==========================================
+    // 2. LANGUAGE DICTIONARY (ENGLISH & BENGALI)
+    // ==========================================
+    let currentLang = localStorage.getItem("taza_lang") || "en";
+
+    const i18n = {
+      en: {
+        langBtn: "বাংলা",
+        brandTitle: "🐟 Taza Machh",
+        brandSub: "Fresh Daily Catch • Cleaned & Cut",
+        searchPh: "Search fish (Rui, Katla, Chingri, Ilish...)",
+        zoneHtml: "📍 Delivery Available Only In: <span>Lake Town • Patipukur • Kalindi</span>",
+        heroTitle: "100% Fresh Morning Catch",
+        heroDesc: "Fresh fish directly from the morning market, cleaned & cut to order.",
+        pill1: "✅ Zero Chemicals",
+        pill2: "🚚 Free Delivery ₹499+",
+        noticeHtml: "💡 <strong>Note:</strong> Shown prices are estimated. Final bill will be confirmed on WhatsApp as per morning market rate.",
+        catAll: "All Fish",
+        catFresh: "Freshwater",
+        catPrawns: "Prawns",
+        catSea: "Sea Fish",
+        chemFree: "✓ Chemical Free",
+        oos: "OUT OF STOCK",
+        per: "per",
+        est: "(Est.)",
+        addBtn: "+ Add to Basket",
+        unavailBtn: "Currently Unavailable",
+        noFish: "No fish found.",
+        reqTitle: "🐟 Can't Find Your Fish / Out of Stock?",
+        reqDesc: "Need any other fish (like Koi, Tangra, Chitol, Mourola, Loitta)? Write below and send directly to our WhatsApp!",
+        reqFishPh: "Fish name & weight (e.g., Tangra 500g, Koi 4 pcs)",
+        reqCustPh: "Your name & area (optional)",
+        reqBtn: "📲 Request Fish on WhatsApp",
+        reqAlert: "Please type the fish name you want to request.",
+        shopTitle: "🏪 Visit Our Fish Shop",
+        shopAddrLbl: "Shop Address:",
+        shopTimeLbl: "Shop Timing:",
+        shopWaLbl: "WhatsApp / Phone:",
+        shopMapBtn: "📍 Shop Address (Open in Google Maps)",
+        waBtn: "💬 WhatsApp Us",
+        callBtn: "📞 Call Shop",
+        viewCart: "View Cart →",
+        itemSing: "Item",
+        itemPlur: "Items",
+        freeDelivUnlocked: "🎉 Free Delivery Unlocked!",
+        addMoreForFree: (amt) => `Add ₹${amt} more for FREE delivery`,
+        modalTitle: "🛒 Your Fish Basket",
+        lblSubtotal: "Items Subtotal (Est.)",
+        lblDelivery: "Delivery Charge",
+        lblTotal: "Estimated Total",
+        freeText: "FREE",
+        estNoteHtml: "⚠️ <strong>Market Rate Notice:</strong> Fish prices may vary slightly with morning market rates. Exact weight and final bill will be confirmed on WhatsApp.",
+        lblName: "Your Name *",
+        namePh: "Enter your name",
+        lblArea: "Select Delivery Area * (Lake Town, Patipukur, Kalindi)",
+        optArea: "-- Select Area --",
+        gpsBtn: "📍 Share Exact Google Maps Location (Recommended)",
+        gpsDetecting: "⏳ Detecting Exact GPS Location...",
+        gpsAttached: "✅ Exact Google Map Pin Attached (Tap to Update)",
+        gpsVerified: "Location verified! Delivery boy will reach this exact Google Map pin.",
+        gpsOutside: (d) => `❌ Your current GPS is outside our delivery zone (${d} km away). We deliver only in Lake Town, Patipukur & Kalindi. (If ordering for home from outside, enter your home address below.)`,
+        gpsDenied: "Location permission denied. Enable GPS and allow, or type your full address below.",
+        gpsNoSupport: "GPS is not supported in this browser. Please enter your full address below.",
+        lblAddress: "House / Flat No., Road & Landmark *",
+        addrPh: "e.g. Block A, Flat 2B, Near Clock Tower",
+        lblSlot: "Preferred Delivery Time",
+        slot1: "Morning (7:00 AM - 10:00 AM)",
+        slot2: "Midday (10:00 AM - 1:00 PM)",
+        lblPayment: "Payment Mode",
+        pay1: "Cash on Delivery",
+        pay2: "UPI on Delivery (GPay / PhonePe)",
+        waOrderBtn: "📲 Confirm Order on WhatsApp",
+        alertName: "Please enter your name.",
+        alertArea: "Please select your delivery area (Lake Town, Patipukur or Kalindi).",
+        alertAddr: "Please enter your house/flat number and landmark.",
+        toastAdded: (name, w) => `${name} (${w}) added!`,
+        toastLive: "Today's live rates updated!",
+        rateLive: "🟢 Live Rate",
+        rateDaily: "✅ Daily Rate",
+        rateUpdating: "⏳ Updating...",
+        rateOffline: "⚠️ Offline",
+        cuts: ["Bengali Cut", "Curry Cut", "Fry Cut", "Whole Cleaned", "No Cut (Whole)"]
+      },
+      bn: {
+        langBtn: "English",
+        brandTitle: "🐟 তাজা মাছ",
+        brandSub: "প্রতিদিনের টাটকা মাছ • পরিষ্কার ও কাটা",
+        searchPh: "মাছ খুঁজুন (রুই, কাতলা, চিংড়ি, ইলিশ...)",
+        zoneHtml: "📍 ডেলিভারি এলাকা: <span>লেক টাউন • পাতিপুকুর • কালিন্দী</span>",
+        heroTitle: "১০০% টাটকা সকালের মাছ",
+        heroDesc: "সরাসরি সকালের বাজার থেকে তাজা মাছ, পরিষ্কার করে কেটে বাড়িতে ডেলিভারি।",
+        pill1: "✅ কেমিক্যাল মুক্ত",
+        pill2: "🚚 ₹৪৯৯+ ফ্রি ডেলিভারি",
+        noticeHtml: "💡 <strong>বিঃদ্রঃ</strong> দেখানো দাম আনুমানিক। সকালের বাজার দর অনুযায়ী ফাইনাল বিল হোয়াটসঅ্যাপে কনফার্ম করা হবে।",
+        catAll: "সব মাছ",
+        catFresh: "মিষ্টি জলের মাছ",
+        catPrawns: "চিংড়ি",
+        catSea: "সামুদ্রিক মাছ",
+        chemFree: "✓ কেমিক্যাল মুক্ত",
+        oos: "স্টক শেষ",
+        per: "প্রতি",
+        est: "(আনুমানিক)",
+        addBtn: "+ ব্যাগে যোগ করুন",
+        unavailBtn: "বর্তমানে উপলব্ধ নয়",
+        noFish: "কোনো মাছ পাওয়া যায়নি।",
+        reqTitle: "🐟 পছন্দের মাছ পাচ্ছেন না / স্টকে নেই?",
+        reqDesc: "অন্য কোনো মাছ (যেমন কই, ট্যাংরা, চিতল, মৌরলা, লোটে) লাগলে নিচে লিখে সরাসরি হোয়াটসঅ্যাপে পাঠান!",
+        reqFishPh: "মাছের নাম ও পরিমাণ (যেমন: ট্যাংরা ৫০০ গ্রাম, কই ৪ পিস)",
+        reqCustPh: "আপনার নাম ও এলাকা (ঐচ্ছিক)",
+        reqBtn: "📲 হোয়াটসঅ্যাপে মাছের রিকোয়েস্ট পাঠান",
+        reqAlert: "দয়া করে আপনার প্রয়োজনীয় মাছের নাম লিখুন।",
+        shopTitle: "🏪 আমাদের মাছের দোকান",
+        shopAddrLbl: "দোকানের ঠিকানা:",
+        shopTimeLbl: "দোকান খোলার সময়:",
+        shopWaLbl: "হোয়াটসঅ্যাপ / ফোন:",
+        shopMapBtn: "📍 দোকানের লোকেশন (গুগল ম্যাপে দেখুন)",
+        waBtn: "💬 হোয়াটসঅ্যাপ করুন",
+        callBtn: "📞 ফোন করুন",
+        viewCart: "কার্ট দেখুন →",
+        itemSing: "আইটেম",
+        itemPlur: "আইটেম",
+        freeDelivUnlocked: "🎉 ফ্রি ডেলিভারি চালু হয়েছে!",
+        addMoreForFree: (amt) => `আরও ₹${amt} যোগ করলে ফ্রি ডেলিভারি`,
+        modalTitle: "🛒 আপনার মাছের ব্যাগ",
+        lblSubtotal: "মাছের দাম (আনুমানিক)",
+        lblDelivery: "ডেলিভারি চার্জ",
+        lblTotal: "আনুমানিক মোট বিল",
+        freeText: "ফ্রি",
+        estNoteHtml: "⚠️ <strong>বাজার দর নোটিশ:</strong> সকালের বাজার অনুযায়ী মাছের দাম কিছুটা কম-বেশি হতে পারে। সঠিক ওজন ও ফাইনাল বিল হোয়াটসঅ্যাপে কনফার্ম করা হবে।",
+        lblName: "আপনার নাম *",
+        namePh: "আপনার নাম লিখুন",
+        lblArea: "ডেলিভারি এলাকা বেছে নিন * (লেক টাউন, পাতিপুকুর, কালিন্দী)",
+        optArea: "-- এলাকা নির্বাচন করুন --",
+        gpsBtn: "📍 সঠিক গুগল ম্যাপ লোকেশন শেয়ার করুন",
+        gpsDetecting: "⏳ জিপিএস লোকেশন খোঁজা হচ্ছে...",
+        gpsAttached: "✅ গুগল ম্যাপ লোকেশন যুক্ত হয়েছে (আপডেট করতে ট্যাপ করুন)",
+        gpsVerified: "লোকেশন ভেরিফাই হয়েছে! ডেলিভারি বয় সরাসরি এই লোকেশনে পৌঁছে যাবে।",
+        gpsOutside: (d) => `❌ আপনার বর্তমান লোকেশন আমাদের ডেলিভারি এরিয়ার বাইরে (${d} কিমি দূরে)। আমরা শুধুমাত্র লেক টাউন, পাতিপুকুর ও কালিন্দীতে ডেলিভারি দিই। (বাইরে থেকে বাড়ির জন্য অর্ডার করলে নিচে বাড়ির সঠিক ঠিকানা লিখুন।)`,
+        gpsDenied: "লোকেশন পারমিশন দেওয়া হয়নি। ফোনের জিপিএস অন করুন অথবা নিচে পুরো ঠিকানা লিখুন।",
+        gpsNoSupport: "এই ব্রাউজারে জিপিএস সাপোর্ট করে না। দয়া করে নিচে পুরো ঠিকানা লিখুন।",
+        lblAddress: "বাড়ি / ফ্ল্যাট নং, রাস্তা ও ল্যান্ডমার্ক *",
+        addrPh: "যেমন: ব্লক এ, ফ্ল্যাট ২বি, ক্লক টাওয়ারের পাশে",
+        lblSlot: "ডেলিভারির সময়",
+        slot1: "সকাল (৭:০০ AM - ১০:০০ AM)",
+        slot2: "দুপুর (১০:০০ AM - ১:০০ PM)",
+        lblPayment: "পেমেন্টের মাধ্যম",
+        pay1: "ক্যাশ অন ডেলিভারি",
+        pay2: "ডেলিভারির সময় ইউপিআই (GPay / PhonePe)",
+        waOrderBtn: "📲 হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন",
+        alertName: "দয়া করে আপনার নাম লিখুন।",
+        alertArea: "দয়া করে ডেলিভারি এলাকা (লেক টাউন, পাতিপুকুর বা কালিন্দী) বেছে নিন।",
+        alertAddr: "দয়া করে বাড়ি/ফ্ল্যাট নম্বর ও ল্যান্ডমার্ক লিখুন।",
+        toastAdded: (name, w) => `${name} (${w}) ব্যাগে যোগ হয়েছে!`,
+        toastLive: "আজকের লাইভ দাম আপডেট হয়েছে!",
+        rateLive: "🟢 লাইভ দর",
+        rateDaily: "✅ আজকের দর",
+        rateUpdating: "⏳ আপডেট হচ্ছে...",
+        rateOffline: "⚠️ অফলাইন",
+        cuts: ["বাঙালি কাট (গাদা/পেটি)", "ঝোলের কাট", "ভাজার কাট", "গোটা পরিষ্কার করা", "কাটা ছাড়া (গোটা)"]
+      }
+    };
+
+    const cutValues = ["Bengali Cut", "Curry Cut", "Fry Cut", "Whole Cleaned", "No Cut (Gota)"];
     let customerLat = null;
     let customerLng = null;
+    let rateState = "daily";
 
     // Fallback Fish Catalog
     let fishCatalog = [
@@ -822,23 +1179,118 @@
       { id: 8, name: "Pomfret", sub: "Silver Whole / Fry Cut", category: "Sea Fish", price500: 450, price1000: 880, inStock: true, emoji: "🐡", tag: "Fresh Catch", image: "pomfret.jpg" }
     ];
 
-    const cutOptions = ["Bengali Cut", "Curry Cut", "Fry Cut", "Whole Cleaned", "No Cut (Gota)"];
     const selectedState = {};
     let activeCategory = "All";
     let cart = [];
 
     // ==========================================
-    // 2. GOOGLE SHEET LIVE RATE LOADER
+    // 3. APPLY LANGUAGE TO UI
+    // ==========================================
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "bn" : "en";
+      localStorage.setItem("taza_lang", currentLang);
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = i18n[currentLang];
+      document.getElementById("lang-btn").innerText = t.langBtn;
+      document.getElementById("brand-title").innerText = t.brandTitle;
+      document.getElementById("brand-sub").innerText = t.brandSub;
+      document.getElementById("search-input").placeholder = t.searchPh;
+      document.getElementById("zone-strip").innerHTML = t.zoneHtml;
+      document.getElementById("hero-title").innerText = t.heroTitle;
+      document.getElementById("hero-desc").innerText = t.heroDesc;
+      document.getElementById("pill-1").innerText = t.pill1;
+      document.getElementById("pill-2").innerText = t.pill2;
+      document.getElementById("notice-bar").innerHTML = t.noticeHtml;
+
+      document.getElementById("cat-all").innerText = t.catAll;
+      document.getElementById("cat-fresh").innerText = t.catFresh;
+      document.getElementById("cat-prawns").innerText = t.catPrawns;
+      document.getElementById("cat-sea").innerText = t.catSea;
+
+      document.getElementById("req-title").innerText = t.reqTitle;
+      document.getElementById("req-desc").innerText = t.reqDesc;
+      document.getElementById("req-fish").placeholder = t.reqFishPh;
+      document.getElementById("req-cust").placeholder = t.reqCustPh;
+      document.getElementById("req-btn").innerText = t.reqBtn;
+
+      document.getElementById("shop-title").innerText = t.shopTitle;
+      document.getElementById("shop-addr-label").innerText = t.shopAddrLbl;
+
+      const addrEl = document.getElementById("shop-addr-val");
+      addrEl.innerText = currentLang === "bn" ? SHOP_ADDRESS_BN : SHOP_ADDRESS_EN;
+      addrEl.href = SHOP_MAP_URL;
+
+      const mapBtn = document.getElementById("shop-map-btn");
+      mapBtn.innerText = t.shopMapBtn;
+      mapBtn.href = SHOP_MAP_URL;
+
+      document.getElementById("shop-time-label").innerText = t.shopTimeLbl;
+      document.getElementById("shop-time-val").innerText = currentLang === "bn" ? SHOP_TIMING_BN : SHOP_TIMING_EN;
+      document.getElementById("shop-wa-label").innerText = t.shopWaLbl;
+      document.getElementById("shop-phone-val").innerText = SHOP_PHONE_DISPLAY;
+
+      const waDirect = document.getElementById("direct-wa-link");
+      waDirect.innerText = t.waBtn;
+      waDirect.href = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Taza Machh! I have a query about fresh fish.")}`;
+
+      const callDirect = document.getElementById("direct-call-link");
+      callDirect.innerText = t.callBtn;
+      callDirect.href = `tel:+${SHOP_WHATSAPP_NUMBER}`;
+
+      document.getElementById("view-cart-btn").innerText = t.viewCart;
+      document.getElementById("modal-title").innerText = t.modalTitle;
+      document.getElementById("lbl-subtotal").innerText = t.lblSubtotal;
+      document.getElementById("lbl-delivery").innerText = t.lblDelivery;
+      document.getElementById("lbl-total").innerText = t.lblTotal;
+      document.getElementById("est-note").innerHTML = t.estNoteHtml;
+      document.getElementById("lbl-name").innerText = t.lblName;
+      document.getElementById("cust-name").placeholder = t.namePh;
+      document.getElementById("lbl-area").innerText = t.lblArea;
+      document.getElementById("opt-select-area").innerText = t.optArea;
+      document.getElementById("gps-btn").innerText = customerLat ? t.gpsAttached : t.gpsBtn;
+      document.getElementById("lbl-address").innerText = t.lblAddress;
+      document.getElementById("cust-address").placeholder = t.addrPh;
+      document.getElementById("lbl-slot").innerText = t.lblSlot;
+      document.getElementById("slot-1").innerText = t.slot1;
+      document.getElementById("slot-2").innerText = t.slot2;
+      document.getElementById("lbl-payment").innerText = t.lblPayment;
+      document.getElementById("pay-1").innerText = t.pay1;
+      document.getElementById("pay-2").innerText = t.pay2;
+      document.getElementById("wa-order-btn").innerText = t.waOrderBtn;
+
+      updateRateBadge();
+      renderFish();
+      updateCartUI();
+      if (document.getElementById("cart-modal").style.display === "flex") {
+        renderCartModal();
+      }
+    }
+
+    function updateRateBadge() {
+      const t = i18n[currentLang];
+      const badge = document.getElementById("rate-badge");
+      if (rateState === "live") badge.innerText = t.rateLive;
+      else if (rateState === "updating") badge.innerText = t.rateUpdating;
+      else if (rateState === "offline") badge.innerText = t.rateOffline;
+      else badge.innerText = t.rateDaily;
+    }
+
+    // ==========================================
+    // 4. GOOGLE SHEET LIVE RATE LOADER
     // ==========================================
     async function loadLiveRates() {
-      const badge = document.getElementById("rate-badge");
       if (!GOOGLE_SHEET_CSV_URL) {
-        badge.innerText = "✅ Daily Rate";
+        rateState = "daily";
+        updateRateBadge();
         renderFish();
         return;
       }
 
-      badge.innerText = "⏳ Updating...";
+      rateState = "updating";
+      updateRateBadge();
       try {
         const url = GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
         const res = await fetch(url);
@@ -847,15 +1299,16 @@
 
         if (parsed.length > 0) {
           fishCatalog = parsed;
-          badge.innerText = "🟢 Live Rate";
-          showToast("Today's live rates updated!");
+          rateState = "live";
+          showToast(i18n[currentLang].toastLive);
         } else {
-          badge.innerText = "✅ Daily Rate";
+          rateState = "daily";
         }
       } catch (err) {
         console.log("Sheet load error:", err);
-        badge.innerText = "⚠️ Offline Rate";
+        rateState = "offline";
       }
+      updateRateBadge();
       renderFish();
     }
 
@@ -888,7 +1341,28 @@
     }
 
     // ==========================================
-    // 3. GPS & GOOGLE MAPS LOCATION CHECK
+    // 5. CUSTOM FISH REQUEST TO WHATSAPP
+    // ==========================================
+    function sendCustomFishRequest() {
+      const t = i18n[currentLang];
+      const fishReq = document.getElementById("req-fish").value.trim();
+      const custInfo = document.getElementById("req-cust").value.trim();
+
+      if (!fishReq) {
+        alert(t.reqAlert);
+        return;
+      }
+
+      let msg = `🐟 *CUSTOM FISH REQUEST - TAZA MACHH* 🐟\n\n`;
+      msg += `*Requested Fish:* ${fishReq}\n`;
+      if (custInfo) msg += `*Customer / Area:* ${custInfo}\n`;
+      msg += `\nPlease let me know if this fish is available and today's rate.`;
+
+      window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    // ==========================================
+    // 6. GPS & GOOGLE MAPS LOCATION CHECK
     // ==========================================
     function getDistanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
@@ -902,6 +1376,7 @@
     }
 
     function detectCustomerLocation() {
+      const t = i18n[currentLang];
       const btn = document.getElementById("gps-btn");
       const status = document.getElementById("gps-status");
       const mapWrap = document.getElementById("map-preview-wrap");
@@ -910,11 +1385,11 @@
       if (!navigator.geolocation) {
         status.style.display = "block";
         status.className = "err";
-        status.innerText = "Apnar browser-e GPS support korche na. Niche full address likhun.";
+        status.innerText = t.gpsNoSupport;
         return;
       }
 
-      btn.innerText = "⏳ Detecting Exact GPS Location...";
+      btn.innerText = t.gpsDetecting;
       btn.disabled = true;
 
       navigator.geolocation.getCurrentPosition(
@@ -929,26 +1404,26 @@
           if (dist <= MAX_DELIVERY_RADIUS_KM) {
             customerLat = lat.toFixed(6);
             customerLng = lng.toFixed(6);
-            btn.innerText = "✅ Exact Google Map Pin Attached (Tap to Update)";
+            btn.innerText = t.gpsAttached;
             status.className = "ok";
-            status.innerText = "Location verified! Delivery boy direct ei Google Map pin-e chole ashbe.";
+            status.innerText = t.gpsVerified;
             mapFrame.src = `https://maps.google.com/maps?q=${customerLat},${customerLng}&z=16&output=embed`;
             mapWrap.style.display = "block";
           } else {
             customerLat = null;
             customerLng = null;
-            btn.innerText = "📍 Try Detecting Location Again";
+            btn.innerText = t.gpsBtn;
             status.className = "err";
-            status.innerText = `❌ Apnar current GPS location amader delivery zone-er baire (${dist.toFixed(1)} km dure). Amra shudhu Lake Town, Patipukur ar Kalindi-te delivery di. (Jodi barir jonno baire theke order koren, tahole niche barir exact address likhun.)`;
+            status.innerText = t.gpsOutside(dist.toFixed(1));
             mapWrap.style.display = "none";
           }
         },
         () => {
           btn.disabled = false;
-          btn.innerText = "📍 Share Exact Google Maps Location";
+          btn.innerText = t.gpsBtn;
           status.style.display = "block";
           status.className = "err";
-          status.innerText = "Location permission denied. Phone-er GPS on kore Allow korun, othoba niche full address likhun.";
+          status.innerText = t.gpsDenied;
           mapWrap.style.display = "none";
         },
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
@@ -956,9 +1431,10 @@
     }
 
     // ==========================================
-    // 4. RENDER FISH CARDS
+    // 7. RENDER FISH CARDS
     // ==========================================
     function renderFish() {
+      const t = i18n[currentLang];
       const container = document.getElementById("fish-list");
       const query = document.getElementById("search-input").value.toLowerCase().trim();
       container.innerHTML = "";
@@ -970,13 +1446,13 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<p style="text-align:center;color:#64748b;padding:30px;">Kono machh pawa jayni.</p>`;
+        container.innerHTML = `<p style="text-align:center;color:#64748b;padding:30px;">${t.noFish}</p>`;
         return;
       }
 
       filtered.forEach(fish => {
         if (!selectedState[fish.id]) {
-          selectedState[fish.id] = { weight: "500g", cut: cutOptions[0] };
+          selectedState[fish.id] = { weight: "500g", cut: cutValues[0] };
         }
         const st = selectedState[fish.id];
         const price = st.weight === "500g" ? fish.price500 : fish.price1000;
@@ -987,15 +1463,15 @@
 
         const imgHtml = fish.image
           ? `<img src="${encodeURI(fish.image)}" alt="${fish.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-             <div class="fallback-emoji" style="display:none;">${fish.emoji}<span>Fresh ${fish.category}</span></div>`
-          : `<div class="fallback-emoji">${fish.emoji}<span>Fresh ${fish.category}</span></div>`;
+             <div class="fallback-emoji" style="display:none;">${fish.emoji}<span>${fish.category}</span></div>`
+          : `<div class="fallback-emoji">${fish.emoji}<span>${fish.category}</span></div>`;
 
         card.innerHTML = `
           <div class="photo-box">
             ${imgHtml}
             ${fish.inStock ? `<span class="img-badge-top ${isBestseller ? "best" : ""}">${fish.tag}</span>` : ""}
-            ${fish.inStock ? `<span class="img-badge-bottom">✓ Chemical Free</span>` : ""}
-            ${!fish.inStock ? `<div class="oos-overlay">OUT OF STOCK</div>` : ""}
+            ${fish.inStock ? `<span class="img-badge-bottom">${t.chemFree}</span>` : ""}
+            ${!fish.inStock ? `<div class="oos-overlay">${t.oos}</div>` : ""}
           </div>
 
           <div class="card-body">
@@ -1006,7 +1482,7 @@
               </div>
               <div class="price-box">
                 <div class="price-amount">₹${price}</div>
-                <div class="price-unit">per ${st.weight} (Est.)</div>
+                <div class="price-unit">${t.per} ${st.weight} ${t.est}</div>
               </div>
             </div>
 
@@ -1016,12 +1492,12 @@
                 <button class="w-btn ${st.weight === "1kg" ? "active" : ""}" onclick="setWeight(${fish.id}, '1kg')">1kg</button>
               </div>
               <select class="cut-select" onchange="setCut(${fish.id}, this.value)">
-                ${cutOptions.map(c => `<option value="${c}" ${st.cut === c ? "selected" : ""}>${c}</option>`).join("")}
+                ${cutValues.map((val, idx) => `<option value="${val}" ${st.cut === val ? "selected" : ""}>${t.cuts[idx]}</option>`).join("")}
               </select>
             </div>
 
             <button class="add-btn" ${fish.inStock ? "" : "disabled"} onclick="addToCart(${fish.id})">
-              ${fish.inStock ? "+ Add to Basket" : "Currently Unavailable"}
+              ${fish.inStock ? t.addBtn : t.unavailBtn}
             </button>
           </div>
         `;
@@ -1049,7 +1525,7 @@
     document.getElementById("search-input").addEventListener("input", renderFish);
 
     // ==========================================
-    // 5. CART & WHATSAPP CHECKOUT
+    // 8. CART & WHATSAPP CHECKOUT
     // ==========================================
     function addToCart(fishId) {
       const fish = fishCatalog.find(f => f.id === fishId);
@@ -1074,7 +1550,7 @@
       }
 
       updateCartUI();
-      showToast(`${fish.name} (${st.weight}) added!`);
+      showToast(i18n[currentLang].toastAdded(fish.name, st.weight));
     }
 
     function changeQty(key, delta) {
@@ -1095,6 +1571,7 @@
     }
 
     function updateCartUI() {
+      const t = i18n[currentLang];
       const bar = document.getElementById("cart-bar");
       const { totalQty, subtotal } = getBillDetails();
 
@@ -1104,23 +1581,28 @@
       }
 
       bar.style.display = "flex";
-      document.getElementById("cart-count-text").innerText = `${totalQty} Item${totalQty > 1 ? "s" : ""} | ₹${subtotal} (Est.)`;
+      const itemLabel = totalQty > 1 ? t.itemPlur : t.itemSing;
+      document.getElementById("cart-count-text").innerText = `${totalQty} ${itemLabel} | ₹${subtotal} ${t.est}`;
       const remaining = FREE_DELIVERY_ABOVE - subtotal;
       document.getElementById("delivery-hint").innerText =
-        remaining > 0 ? `Add ₹${remaining} more for FREE delivery` : "🎉 Free Delivery Unlocked!";
+        remaining > 0 ? t.addMoreForFree(remaining) : t.freeDelivUnlocked;
     }
 
     function renderCartModal() {
+      const t = i18n[currentLang];
       const container = document.getElementById("cart-items-container");
       container.innerHTML = "";
 
       cart.forEach(item => {
+        const cutIdx = cutValues.indexOf(item.cut);
+        const cutDisplay = cutIdx >= 0 ? t.cuts[cutIdx] : item.cut;
+
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = `
           <div class="ci-info">
             <div class="ci-name">${item.name}</div>
-            <div class="ci-meta">${item.weight} • ${item.cut} • ₹${item.price}</div>
+            <div class="ci-meta">${item.weight} • ${cutDisplay} • ₹${item.price}</div>
           </div>
           <div class="qty-box">
             <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
@@ -1133,7 +1615,7 @@
 
       const { subtotal, delivery, total } = getBillDetails();
       document.getElementById("bill-subtotal").innerText = `₹${subtotal}`;
-      document.getElementById("bill-delivery").innerText = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("bill-delivery").innerText = delivery === 0 ? t.freeText : `₹${delivery}`;
       document.getElementById("bill-total").innerText = `₹${total}`;
     }
 
@@ -1152,6 +1634,7 @@
     }
 
     function placeWhatsAppOrder() {
+      const t = i18n[currentLang];
       const name = document.getElementById("cust-name").value.trim();
       const area = document.getElementById("cust-area").value;
       const address = document.getElementById("cust-address").value.trim();
@@ -1159,15 +1642,15 @@
       const payment = document.getElementById("cust-payment").value;
 
       if (!name) {
-        alert("Please apnar naam likhun.");
+        alert(t.alertName);
         return;
       }
       if (!area) {
-        alert("Please delivery area select korun (Lake Town, Patipukur ba Kalindi).");
+        alert(t.alertArea);
         return;
       }
       if (!address) {
-        alert("Please house/flat number ar landmark likhun.");
+        alert(t.alertAddr);
         return;
       }
 
@@ -1194,21 +1677,21 @@
       msg += `\n*Est. Total:* ₹${total}`;
       msg += `\n\n_(Note: Sokaler bazar dor onujayi final bill confirm kore niyo.)_`;
 
-      const waUrl = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(waUrl, "_blank");
+      window.open(`https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function showToast(text) {
-      const t = document.getElementById("toast");
-      t.innerText = text;
-      t.style.display = "block";
+      const toast = document.getElementById("toast");
+      toast.innerText = text;
+      toast.style.display = "block";
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => {
-        t.style.display = "none";
+        toast.style.display = "none";
       }, 1800);
     }
 
-    // Start app
+    // Start App
+    applyLanguage();
     loadLiveRates();
   </script>
 </body>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taza Machh - Fresh Fish Delivery</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #f4f7f9;
+      color: #1e293b;
+      padding-bottom: 95px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #e0f2fe;
+    }
+
+    #rate-badge {
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+      color: #0f172a;
+    }
+
+    /* Info Banner */
+    .notice-bar {
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 12px;
+      padding: 8px 14px;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 14px 6px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    /* Fish Grid */
+    #fish-list {
+      padding: 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 600px) {
+      #fish-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .fish-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .fish-card.out-of-stock {
+      opacity: 0.65;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .fish-icon {
+      font-size: 32px;
+      background: #e0f2fe;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .fish-info {
+      flex: 1;
+    }
+
+    .fish-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .fish-sub {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      margin-top: 4px;
+    }
+
+    .tag-pill.out {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .price-amount {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .price-unit {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Controls inside card */
+    .option-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .weight-toggle {
+      display: flex;
+      background: #f1f5f9;
+      border-radius: 10px;
+      padding: 3px;
+      flex: 1;
+    }
+
+    .w-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .w-btn.active {
+      background: #ffffff;
+      color: #0284c7;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .cut-select {
+      flex: 1.2;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 12px;
+      background: #ffffff;
+      color: #1e293b;
+      outline: none;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 12px;
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* Floating Cart Bar */
+    #cart-bar {
+      display: none;
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 680px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+      z-index: 25;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .cart-summary strong {
+      font-size: 15px;
+      display: block;
+    }
+
+    .cart-summary span {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .view-cart-btn {
+      background: #22c55e;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Checkout Modal */
+    #cart-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 40;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      color: #0f172a;
+    }
+
+    .close-x {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 10px;
+    }
+
+    .ci-info {
+      flex: 1;
+    }
+
+    .ci-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .ci-meta {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .qty-btn {
+      border: none;
+      background: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #0284c7;
+      cursor: pointer;
+    }
+
+    .bill-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 14px 0;
+      font-size: 13px;
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .bill-row.total {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    .est-note {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      outline: none;
+    }
+
+    #wa-order-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      z-index: 50;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <h1>🐟 Taza Machh</h1>
+        <p>Fresh Daily Catch • Home Delivery</p>
+      </div>
+      <div id="rate-badge" onclick="loadLiveRates()">🔄 Today's Rate</div>
+    </div>
+    <input type="text" id="search-input" placeholder="Search fish (Rui, Katla, Chingri, Ilish...)" />
+  </header>
+
+  <div class="notice-bar">
+    💡 <strong>Note:</strong> Dekhano daam anumanik (Estimated). Sokaler bazar dor onujayi final bill WhatsApp-e confirm kora hobe.
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCategory('All', this)">All Fish</button>
+    <button class="cat-btn" onclick="filterCategory('Freshwater', this)">Freshwater</button>
+    <button class="cat-btn" onclick="filterCategory('Prawns', this)">Chingri</button>
+    <button class="cat-btn" onclick="filterCategory('Sea Fish', this)">Sea Fish</button>
+  </div>
+
+  <div id="fish-list"></div>
+
+  <div id="cart-bar" onclick="openCart()">
+    <div class="cart-summary">
+      <strong id="cart-count-text">0 Items | ₹0</strong>
+      <span id="delivery-hint">Add ₹499 for Free Delivery</span>
+    </div>
+    <button class="view-cart-btn">View Cart →</button>
+  </div>
+
+  <div id="cart-modal" onclick="closeCartOutside(event)">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>🛒 Your Fish Basket</h2>
+        <button class="close-x" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cart-items-container"></div>
+
+      <div class="bill-box">
+        <div class="bill-row">
+          <span>Items Subtotal (Est.)</span>
+          <span id="bill-subtotal">₹0</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Charge</span>
+          <span id="bill-delivery">₹30</span>
+        </div>
+        <div class="bill-row total">
+          <span>Estimated Total</span>
+          <span id="bill-total">₹0</span>
+        </div>
+      </div>
+
+      <div class="est-note">
+        ⚠️ <strong>Bazar Rate Notice:</strong> Machher daam roz sokale bazar onujayi kichu-ta kom-beshi hote pare. Order pathanor por final weight ar exact rate WhatsApp-e confirm kore neya hobe.
+      </div>
+
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="cust-name" placeholder="Apnar naam likhun" />
+      </div>
+
+      <div class="form-group">
+        <label>Full Delivery Address & Landmark *</label>
+        <textarea id="cust-address" rows="2" placeholder="Bari no., para, landmark"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred Delivery Time</label>
+        <select id="cust-slot">
+          <option value="Morning (7:00 AM - 10:00 AM)">Morning (7:00 AM - 10:00 AM)</option>
+          <option value="Midday (10:00 AM - 1:00 PM)">Midday (10:00 AM - 1:00 PM)</option>
+          <option value="Evening (5:00 PM - 8:00 PM)">Evening (5:00 PM - 8:00 PM)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Mode</label>
+        <select id="cust-payment">
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="UPI on Delivery">UPI on Delivery (GPay / PhonePe)</option>
+        </select>
+      </div>
+
+      <button id="wa-order-btn" onclick="placeWhatsAppOrder()">📲 Confirm Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to basket!</div>
+
+  <script>
+    // ==========================================
+    // 1. TOMAR SHOP SETTINGS
+    // ==========================================
+    const SHOP_WHATSAPP_NUMBER = "917439402454";
+    const FREE_DELIVERY_ABOVE = 499;
+    const DELIVERY_CHARGE = 30;
+
+    // Tomar Live Google Sheet CSV Link
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/17aHhTONfNyUqz_iJjhgFiSoxCOp0XI1CRSl8OU0UDFM/gviz/tq?tqx=out:csv";
+
+    // Fallback Fish Catalog (Offline thakle eta dekhabe)
+    let fishCatalog = [
+      { id: 1, name: "Rui (Rohu)", sub: "Fresh Pond Cut", category: "Freshwater", price500: 140, price1000: 270, inStock: true, emoji: "🐟", tag: "Bestseller" },
+      { id: 2, name: "Katla", sub: "Big Size Steaks", category: "Freshwater", price500: 170, price1000: 330, inStock: true, emoji: "🐟", tag: "Fresh Today" },
+      { id: 3, name: "Golda Chingri", sub: "Jumbo Freshwater Prawn", category: "Prawns", price500: 420, price1000: 820, inStock: true, emoji: "🦐", tag: "Special" },
+      { id: 4, name: "Bagda Chingri", sub: "Medium Tiger Prawn", category: "Prawns", price500: 340, price1000: 660, inStock: true, emoji: "🦐", tag: "Fresh Today" },
+      { id: 5, name: "Ilish (Hilsa)", sub: "Padma / Diamond Harbour", category: "Sea Fish", price500: 650, price1000: 1280, inStock: true, emoji: "🐠", tag: "Limited" },
+      { id: 6, name: "Pabda", sub: "Whole Cleaned", category: "Freshwater", price500: 260, price1000: 500, inStock: true, emoji: "🐟", tag: "Sweet Taste" },
+      { id: 7, name: "Bhetki", sub: "Boneless / Curry Cut", category: "Sea Fish", price500: 360, price1000: 700, inStock: true, emoji: "🐠", tag: "Popular" },
+      { id: 8, name: "Pomfret", sub: "Silver Whole / Fry Cut", category: "Sea Fish", price500: 450, price1000: 880, inStock: true, emoji: "🐡", tag: "Fresh Catch" }
+    ];
+
+    const cutOptions = ["Bengali Cut", "Curry Cut", "Fry Cut", "Whole Cleaned", "No Cut (Gota)"];
+    const selectedState = {};
+    let activeCategory = "All";
+    let cart = [];
+
+    // ==========================================
+    // 2. GOOGLE SHEET LIVE RATE LOADER
+    // ==========================================
+    async function loadLiveRates() {
+      const badge = document.getElementById("rate-badge");
+      if (!GOOGLE_SHEET_CSV_URL) {
+        badge.innerText = "✅ Daily Rate";
+        renderFish();
+        return;
+      }
+
+      badge.innerText = "⏳ Updating...";
+      try {
+        const url = GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(url);
+        const text = await res.text();
+        const parsed = parseCSV(text);
+
+        if (parsed.length > 0) {
+          fishCatalog = parsed;
+          badge.innerText = "🟢 Live Rate";
+          showToast("Today's live rates updated!");
+        } else {
+          badge.innerText = "✅ Daily Rate";
+        }
+      } catch (err) {
+        console.log("Sheet load error:", err);
+        badge.innerText = "⚠️ Offline Rate";
+      }
+      renderFish();
+    }
+
+    function parseCSV(csvText) {
+      const lines = csvText.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+
+      const items = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(",").map(c => c.replace(/^"|"$/g, "").trim());
+        if (cols.length < 6 || !cols[0]) continue;
+
+        const stockText = (cols[5] || "yes").toLowerCase();
+        const isAvailable = !(stockText === "no" || stockText === "false" || stockText === "0" || stockText === "out");
+
+        items.push({
+          id: i,
+          name: cols[0],
+          sub: cols[1] || "Fresh Catch",
+          category: cols[2] || "Freshwater",
+          price500: parseInt(cols[3], 10) || 0,
+          price1000: parseInt(cols[4], 10) || 0,
+          inStock: isAvailable,
+          emoji: cols[6] || "🐟",
+          tag: cols[7] || (isAvailable ? "Fresh Today" : "Out of Stock")
+        });
+      }
+      return items;
+    }
+
+    // ==========================================
+    // 3. RENDER FISH LIST
+    // ==========================================
+    function renderFish() {
+      const container = document.getElementById("fish-list");
+      const query = document.getElementById("search-input").value.toLowerCase().trim();
+      container.innerHTML = "";
+
+      const filtered = fishCatalog.filter(f => {
+        const matchCat = activeCategory === "All" || f.category.toLowerCase() === activeCategory.toLowerCase();
+        const matchSearch = f.name.toLowerCase().includes(query) || f.sub.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align:center;color:#64748b;padding:30px;">Kono machh pawa jayni.</p>`;
+        return;
+      }
+
+      filtered.forEach(fish => {
+        if (!selectedState[fish.id]) {
+          selectedState[fish.id] = { weight: "500g", cut: cutOptions[0] };
+        }
+        const st = selectedState[fish.id];
+        const price = st.weight === "500g" ? fish.price500 : fish.price1000;
+
+        const card = document.createElement("div");
+        card.className = "fish-card" + (fish.inStock ? "" : " out-of-stock");
+
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="fish-icon">${fish.emoji}</div>
+            <div class="fish-info">
+              <div class="fish-title">${fish.name}</div>
+              <div class="fish-sub">${fish.sub}</div>
+              <span class="tag-pill ${fish.inStock ? "" : "out"}">${fish.inStock ? fish.tag : "Out of Stock"}</span>
+            </div>
+            <div class="price-box">
+              <div class="price-amount">₹${price}</div>
+              <div class="price-unit">per ${st.weight} (Est.)</div>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="weight-toggle">
+              <button class="w-btn ${st.weight === "500g" ? "active" : ""}" onclick="setWeight(${fish.id}, '500g')">500g</button>
+              <button class="w-btn ${st.weight === "1kg" ? "active" : ""}" onclick="setWeight(${fish.id}, '1kg')">1kg</button>
+            </div>
+            <select class="cut-select" onchange="setCut(${fish.id}, this.value)">
+              ${cutOptions.map(c => `<option value="${c}" ${st.cut === c ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+          </div>
+
+          <button class="add-btn" ${fish.inStock ? "" : "disabled"} onclick="addToCart(${fish.id})">
+            ${fish.inStock ? "+ Add to Basket" : "Currently Unavailable"}
+          </button>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function setWeight(id, weight) {
+      selectedState[id].weight = weight;
+      renderFish();
+    }
+
+    function setCut(id, cut) {
+      selectedState[id].cut = cut;
+    }
+
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFish();
+    }
+
+    document.getElementById("search-input").addEventListener("input", renderFish);
+
+    // ==========================================
+    // 4. CART & WHATSAPP CHECKOUT
+    // ==========================================
+    function addToCart(fishId) {
+      const fish = fishCatalog.find(f => f.id === fishId);
+      if (!fish || !fish.inStock) return;
+
+      const st = selectedState[fishId];
+      const price = st.weight === "500g" ? fish.price500 : fish.price1000;
+      const key = `${fish.id}_${st.weight}_${st.cut}`;
+
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          name: fish.name,
+          weight: st.weight,
+          cut: st.cut,
+          price,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`${fish.name} (${st.weight}) added!`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+      renderCartModal();
+      if (cart.length === 0) closeCart();
+    }
+
+    function getBillDetails() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal >= FREE_DELIVERY_ABOVE || subtotal === 0 ? 0 : DELIVERY_CHARGE;
+      return { totalQty, subtotal, delivery, total: subtotal + delivery };
+    }
+
+    function updateCartUI() {
+      const bar = document.getElementById("cart-bar");
+      const { totalQty, subtotal } = getBillDetails();
+
+      if (totalQty === 0) {
+        bar.style.display = "none";
+        return;
+      }
+
+      bar.style.display = "flex";
+      document.getElementById("cart-count-text").innerText = `${totalQty} Item${totalQty > 1 ? "s" : ""} | ₹${subtotal} (Est.)`;
+      const remaining = FREE_DELIVERY_ABOVE - subtotal;
+      document.getElementById("delivery-hint").innerText =
+        remaining > 0 ? `Add ₹${remaining} more for FREE delivery` : "🎉 Free Delivery Unlocked!";
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById("cart-items-container");
+      container.innerHTML = "";
+
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div class="ci-info">
+            <div class="ci-name">${item.name}</div>
+            <div class="ci-meta">${item.weight} • ${item.cut} • ₹${item.price}</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      const { subtotal, delivery, total } = getBillDetails();
+      document.getElementById("bill-subtotal").innerText = `₹${subtotal}`;
+      document.getElementById("bill-delivery").innerText = delivery === 0 ? "FREE" : `₹${delivery}`;
+      document.getElementById("bill-total").innerText = `₹${total}`;
+    }
+
+    function openCart() {
+      if (cart.length === 0) return;
+      renderCartModal();
+      document.getElementById("cart-modal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cart-modal").style.display = "none";
+    }
+
+    function closeCartOutside(e) {
+      if (e.target.id === "cart-modal") closeCart();
+    }
+
+    function placeWhatsAppOrder() {
+      const name = document.getElementById("cust-name").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const slot = document.getElementById("cust-slot").value;
+      const payment = document.getElementById("cust-payment").value;
+
+      if (!name || !address) {
+        alert("Please apnar naam ar delivery address likhun.");
+        return;
+      }
+
+      const { subtotal, delivery, total } = getBillDetails();
+      let msg = `🐟 *NEW ORDER - TAZA MACHH* 🐟\n\n`;
+      msg += `*Customer:* ${name}\n`;
+      msg += `*Address:* ${address}\n`;
+      msg += `*Slot:* ${slot}\n`;
+      msg += `*Payment:* ${payment}\n\n`;
+      msg += `*Order Items:*\n`;
+
+      cart.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.name} (${item.weight}, ${item.cut}) x ${item.qty} = ₹${item.price * item.qty}\n`;
+      });
+
+      msg += `\n*Est. Subtotal:* ₹${subtotal}`;
+      msg += `\n*Delivery:* ${delivery === 0 ? "FREE" : "₹" + delivery}`;
+      msg += `\n*Est. Total:* ₹${total}`;
+      msg += `\n\n_(Note: Sokaler bazar dor onujayi final bill confirm kore niyo.)_`;
+
+      const waUrl = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.innerText = text;
+      t.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        t.style.display = "none";
+      }, 1800);
+    }
+
+    // Start app
+    loadLiveRates();
+  </script>
+</body>
+</html>
